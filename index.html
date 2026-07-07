@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Paguyuban Putera Puteri Batik Jombang 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,500&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#FFFFFF;
+    --paper-alt:#FFEFF6;
+    --page-bg:#F6D9E8;
+    --ink:#2B1B22;
+    --ink-soft:#8A6D78;
+    --ink-faint:#CBA3B5;
+    --indigo:#C2185B;
+    --indigo-soft:#E91E8C;
+    --indigo-pale:#F7B3D2;
+    --terracotta:#EC4899;
+    --terracotta-pale:#F5A0C7;
+    --hijau:#A6105A;
+    --hijau-pale:#F094BC;
+    --gold:#E0559A;
+    --gold-pale:#F6A9CE;
+    --line:rgba(226,25,123,0.16);
+    --line-strong:rgba(226,25,123,0.34);
+    --shadow: 0 14px 34px rgba(226,25,123,0.14);
+    --ease: cubic-bezier(.22,1,.36,1);
+  }
+
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important;}
+  }
+
+  body{
+    font-family:'Plus Jakarta Sans', sans-serif;
+    background:var(--paper);
+    color:var(--ink);
+    overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+    width:100%;
+  }
+
+  h1,h2,h3,.font-display{ font-family:'Fraunces', serif; }
+  a{ color:inherit; text-decoration:none; }
+  img{ max-width:100%; display:block; }
+
+  ::selection{ background:var(--indigo); color:#fff; }
+
+  .eyebrow{
+    font-family:'Plus Jakarta Sans', sans-serif;
+    text-transform:uppercase;
+    letter-spacing:.22em;
+    font-size:.68rem;
+    font-weight:700;
+    color:var(--indigo);
+  }
+
+  .wrap{
+    max-width:1140px; margin:0 auto; padding:0 clamp(20px,5vw,60px);
+    position:relative; z-index:2;
+  }
+
+  /* ================= PENYESUAIAN MOBILE (tanpa bingkai/frame) ================= */
+  @media (max-width:600px){
+    .hero{ padding:34px 0 32px; }
+    .hero h1{ font-size:1.55rem; }
+    .hero p.lead{ font-size:.82rem; }
+    section{ padding:34px 0; }
+    .sec-head h2{ font-size:1.25rem; }
+    .sec-head p{ font-size:.8rem; }
+    .clean-card{ width:130px !important; }
+    .person-card{ width:108px !important; }
+    .prestasi-grid{ grid-template-columns:repeat(2,1fr) !important; }
+    .karya-grid.active, .karya-grid{ grid-template-columns:repeat(2,1fr) !important; }
+    .karya-card{ padding:16px 14px; min-height:130px; }
+    .karya-card h3{ font-size:.85rem; }
+    .story-visual{ padding:20px; }
+    .contact-card{ min-width:0; width:100%; }
+    .stat-box .num{ font-size:1.25rem; }
+    .nav{ padding:12px 16px; }
+    .flower-deco{ display:none; }
+  }
+
+  /* ---------- SCROLL REVEAL ---------- */
+  .reveal{ opacity:0; transform:translateY(22px); transition:opacity .8s var(--ease), transform .8s var(--ease); }
+  .reveal.in-view{ opacity:1; transform:translateY(0); }
+  .reveal-stagger.in-view > *{ transition-delay:calc(var(--i,0) * 80ms); }
+
+  /* ---------- CURSOR SIGNATURE ---------- */
+  #cantingTip{
+    position:fixed; z-index:9999; width:16px; height:16px; border-radius:50%;
+    pointer-events:none; left:0; top:0; transform:translate(-50%,-50%);
+    border:1.4px solid var(--indigo);
+    opacity:0; transition:opacity .4s, transform .15s var(--ease);
+  }
+  .canting-active #cantingTip{ opacity:.85; }
+
+  /* ---------- FLOWER DECORATION (bunga batik tipis) ---------- */
+  .flower-deco{ position:absolute; pointer-events:none; z-index:0; opacity:.55; }
+  .flower-deco svg{ width:100%; height:100%; }
+
+  /* ---------- NAV ---------- */
+  header{
+    position:sticky; top:0; z-index:50;
+    background:rgba(255,255,255,0.92);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:16px clamp(20px,5vw,60px);
+    flex-wrap:wrap; row-gap:10px;
+  }
+  .brand{ display:flex; align-items:center; gap:10px; }
+  .brand .logo-jombang{ width:32px; height:32px; flex:none; border-radius:50%; object-fit:cover; }
+  .brand .logo-jombang.hidden{ display:none; }
+  .brand-text{ display:flex; align-items:baseline; gap:8px; }
+  .brand .b1{ font-family:'Fraunces', serif; font-weight:600; font-size:1.05rem; letter-spacing:-.01em; color:var(--ink); }
+  .brand .b2{ font-size:.62rem; letter-spacing:.2em; text-transform:uppercase; color:var(--ink-faint); }
+  nav.links{ display:flex; gap:clamp(14px,3vw,30px); flex-wrap:wrap; }
+  nav.links a{ font-size:.78rem; font-weight:600; letter-spacing:.02em; color:var(--ink-soft); position:relative; padding:4px 0; white-space:nowrap; transition:color .3s; }
+  nav.links a:hover{ color:var(--indigo); }
+
+  .hamburger{
+    display:none; width:36px; height:36px; flex:none;
+    align-items:center; justify-content:center;
+    background:none; border:none; cursor:pointer; padding:0;
+  }
+  .hamburger span{ position:relative; width:20px; height:2px; background:var(--ink); display:block; transition:background .2s; }
+  .hamburger span::before, .hamburger span::after{
+    content:""; position:absolute; left:0; width:20px; height:2px; background:var(--ink); transition:transform .3s var(--ease), top .3s var(--ease), opacity .2s;
+  }
+  .hamburger span::before{ top:-6px; }
+  .hamburger span::after{ top:6px; }
+  .hamburger.open span{ background:transparent; }
+  .hamburger.open span::before{ top:0; transform:rotate(45deg); }
+  .hamburger.open span::after{ top:0; transform:rotate(-45deg); }
+
+  @media (max-width:700px){
+    .hamburger{ display:flex; }
+    nav.links{
+      display:flex; flex-direction:column; gap:2px;
+      position:absolute; top:100%; left:0; right:0;
+      background:var(--paper); border-bottom:1px solid var(--line);
+      box-shadow:0 16px 30px rgba(226,25,123,0.10);
+      padding:8px 20px 14px;
+      max-height:0; overflow:hidden; opacity:0;
+      transition:max-height .35s var(--ease), opacity .3s var(--ease), padding .35s var(--ease);
+    }
+    nav.links.open{ max-height:360px; opacity:1; padding:10px 20px 18px; }
+    nav.links a{ padding:10px 0; border-bottom:1px solid var(--line); font-size:.86rem; }
+    nav.links a:last-child{ border-bottom:none; }
+    .nav{ position:relative; }
+  }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;
+    padding:clamp(70px,14vh,150px) 0 clamp(60px,10vh,110px);
+    text-align:center;
+    overflow:hidden;
+    background:
+      radial-gradient(circle at 10% 6%, var(--terracotta-pale) 0%, transparent 40%),
+      radial-gradient(circle at 92% 14%, var(--indigo-pale) 0%, transparent 44%),
+      radial-gradient(circle at 50% 105%, var(--gold-pale) 0%, transparent 48%),
+      var(--paper);
+  }
+  .hero-mark{ margin:0 auto 30px; width:56px; height:56px; position:relative; z-index:2; }
+  .hero-mark svg{ width:100%; height:100%; overflow:visible; }
+  .thread-draw{
+    fill:none; stroke:var(--indigo); stroke-width:1.6; stroke-linecap:round;
+    stroke-dasharray:220; stroke-dashoffset:220;
+    animation: drawThread 4.5s var(--ease) infinite;
+  }
+  @keyframes drawThread{
+    0%{ stroke-dashoffset:220; }
+    45%{ stroke-dashoffset:0; }
+    75%{ stroke-dashoffset:0; }
+    100%{ stroke-dashoffset:-220; }
+  }
+
+  .hero h1{
+    position:relative; z-index:2;
+    font-size:clamp(2.1rem, 6vw, 4rem);
+    font-weight:500; line-height:1.12; letter-spacing:-.015em; color:var(--ink);
+  }
+  .hero h1 em{ font-style:italic; font-weight:400; color:var(--indigo); display:block; margin-top:6px; }
+  .hero p.lead{
+    position:relative; z-index:2;
+    max-width:600px; margin:26px auto 0;
+    font-size:clamp(.95rem,1.8vw,1.05rem); line-height:1.75;
+    color:var(--ink-soft);
+  }
+  .hero .cta-row{ position:relative; z-index:2; margin-top:38px; display:flex; gap:14px; justify-content:center; flex-wrap:wrap; }
+  .btn{
+    display:inline-flex; align-items:center; gap:8px;
+    padding:13px 28px; border-radius:100px;
+    font-weight:600; font-size:.82rem; letter-spacing:.02em;
+    border:1px solid var(--ink); cursor:pointer;
+    transition:background .3s var(--ease), color .3s var(--ease), border-color .3s var(--ease), transform .3s var(--ease);
+  }
+  .btn:hover{ transform:translateY(-2px); }
+  .btn-primary{ background:linear-gradient(135deg, var(--indigo-soft), var(--indigo)); color:#fff; border-color:var(--indigo); }
+  .btn-primary:hover{ box-shadow:0 10px 24px rgba(194,24,91,.35); }
+  .btn-ghost{ color:var(--ink); border-color:var(--ink-faint); }
+  .btn-ghost:hover{ background:var(--ink); color:var(--paper); border-color:var(--ink); }
+
+  /* ---------- HERO STATS ---------- */
+  .stat-strip{
+    position:relative; z-index:2;
+    margin-top:clamp(56px,9vw,84px);
+    display:flex; justify-content:center; align-items:stretch;
+    max-width:560px; margin-left:auto; margin-right:auto;
+    border-top:1px solid var(--line); border-bottom:1px solid var(--line);
+  }
+  .stat-box{ flex:1; padding:22px 12px; text-align:center; position:relative; }
+  .stat-box + .stat-box::before{
+    content:""; position:absolute; left:0; top:22px; bottom:22px; width:1px; background:var(--line);
+  }
+  .stat-box .num{ font-family:'Fraunces',serif; font-weight:600; font-size:clamp(1.5rem,4vw,2.1rem); color:var(--indigo); }
+  .stat-box .lbl{ margin-top:4px; font-size:.64rem; letter-spacing:.1em; text-transform:uppercase; color:var(--ink-faint); }
+
+  /* ---------- SECTION HEADERS ---------- */
+  .sec-head{ max-width:600px; margin-bottom:clamp(36px,5vw,56px); position:relative; z-index:2; }
+  .sec-head.center{ margin-left:auto; margin-right:auto; text-align:center; }
+  .sec-head h2{ font-size:clamp(1.5rem,3.2vw,2.4rem); font-weight:500; margin-top:10px; line-height:1.2; color:var(--ink); }
+  .sec-head p{ margin-top:14px; font-size:clamp(.88rem,1.5vw,.98rem); line-height:1.7; color:var(--ink-soft); }
+
+  section{ position:relative; padding:clamp(64px,10vw,110px) 0; }
+  .section-divider{ border-top:1px solid var(--line); }
+  .bg-alt{ background:var(--paper-alt); }
+
+  /* thin batik ribbon divider */
+  .batik-ribbon{ height:6px; width:100%; background-repeat:repeat-x; background-size:26px 6px;
+    background-image:repeating-linear-gradient(90deg, var(--indigo-pale) 0 10px, transparent 10px 26px);
+    opacity:.6;
+  }
+
+  /* ---------- MARQUEE (shared) ---------- */
+  .marquee-outer{ position:relative; width:100%; overflow:hidden; }
+  .marquee-outer::before, .marquee-outer::after{
+    content:""; position:absolute; top:0; bottom:0; width:clamp(24px,8vw,90px); z-index:2; pointer-events:none;
+  }
+  .marquee-outer::before{ left:0; background:linear-gradient(90deg, var(--paper), transparent); }
+  .marquee-outer::after{ right:0; background:linear-gradient(270deg, var(--paper), transparent); }
+  .bg-alt .marquee-outer::before{ background:linear-gradient(90deg, var(--paper-alt), transparent); }
+  .bg-alt .marquee-outer::after{ background:linear-gradient(270deg, var(--paper-alt), transparent); }
+  .marquee-track{
+    display:flex; gap:clamp(14px,2vw,24px); width:max-content;
+    animation: marqueeMove 42s linear infinite;
+  }
+  .marquee-track.reverse{ animation-name: marqueeMoveRev; animation-duration:48s; }
+  .marquee-track:hover{ animation-play-state:paused; }
+  @keyframes marqueeMove{ from{ transform:translateX(0); } to{ transform:translateX(-50%); } }
+  @keyframes marqueeMoveRev{ from{ transform:translateX(-50%); } to{ transform:translateX(0); } }
+
+  /* ---------- CLEAN CARD (dokumentasi) ---------- */
+  .clean-card{
+    width:clamp(160px,22vw,250px); flex:none;
+    background:var(--paper); border:1px solid var(--line); border-top:3px solid var(--indigo);
+    border-radius:10px; overflow:hidden;
+    transition:border-color .35s var(--ease), transform .35s var(--ease);
+  }
+  .clean-card:nth-child(4n+2){ border-top-color:var(--terracotta); }
+  .clean-card:nth-child(4n+3){ border-top-color:var(--hijau); }
+  .clean-card:nth-child(4n+4){ border-top-color:var(--gold); }
+  .clean-card:hover{ transform:translateY(-4px); }
+  .clean-card .thumb{
+    position:relative; aspect-ratio:1/1; overflow:hidden;
+    background:linear-gradient(150deg, var(--indigo-pale), var(--gold));
+  }
+  .clean-card:nth-child(4n+2) .thumb{ background:linear-gradient(150deg, var(--terracotta), var(--indigo-pale)); }
+  .clean-card:nth-child(4n+3) .thumb{ background:linear-gradient(150deg, var(--hijau), var(--gold-pale)); }
+  .clean-card:nth-child(4n+4) .thumb{ background:linear-gradient(150deg, var(--gold-pale), var(--terracotta)); }
+  .clean-card .thumb img{ width:100%; height:100%; object-fit:cover; transition:transform .6s var(--ease); }
+  .clean-card:hover .thumb img{ transform:scale(1.05); }
+  .clean-card .thumb .fallback{
+    position:absolute; inset:0; display:flex; align-items:center; justify-content:center;
+    font-family:'Fraunces',serif; font-weight:500; font-size:1.6rem; color:#fff;
+  }
+  .clean-card .cap{ padding:12px 14px 16px; }
+  .clean-card .cap .tag{ font-size:.6rem; letter-spacing:.14em; text-transform:uppercase; color:var(--indigo); font-weight:700; }
+  .clean-card .cap .ttl{ margin-top:5px; font-family:'Fraunces',serif; font-weight:500; font-size:clamp(.86rem,1.8vw,1.02rem); color:var(--ink); line-height:1.3; }
+
+  /* testimonial ribbon */
+  .testi-track{ display:flex; gap:40px; width:max-content; align-items:center; }
+  .testi-chip{
+    display:flex; align-items:center; gap:10px; flex:none;
+    font-family:'Fraunces',serif; font-style:italic; font-size:clamp(.85rem,1.6vw,1rem);
+    color:var(--ink-soft);
+  }
+  .testi-chip .dot{ width:5px; height:5px; border-radius:50%; background:var(--indigo); flex:none; }
+
+  /* ---------- JEJAK PRESTASI ---------- */
+  .prestasi-grid{ display:grid; grid-template-columns:repeat(4,1fr); gap:12px; }
+  .prestasi-card{ background:var(--paper); display:flex; flex-direction:column; border:1px solid var(--line); border-radius:10px; overflow:hidden; }
+  .prestasi-card .thumb{ position:relative; aspect-ratio:1/1; overflow:hidden; background:linear-gradient(155deg, var(--gold), var(--terracotta-pale)); }
+  .prestasi-card:nth-child(2) .thumb{ background:linear-gradient(155deg, var(--indigo-pale), var(--hijau)); }
+  .prestasi-card:nth-child(3) .thumb{ background:linear-gradient(155deg, var(--hijau-pale), var(--gold)); }
+  .prestasi-card:nth-child(4) .thumb{ background:linear-gradient(155deg, var(--terracotta), var(--indigo-pale)); }
+  .prestasi-card .thumb img{ width:100%; height:100%; object-fit:cover; transition:transform .6s var(--ease); }
+  .prestasi-card:hover .thumb img{ transform:scale(1.05); }
+  .prestasi-cap{ padding:12px 14px 16px; }
+  .prestasi-cap .ttl{ font-family:'Fraunces',serif; font-weight:500; font-size:clamp(.85rem,1.6vw,1rem); color:var(--ink); }
+  .prestasi-cap .who{ margin-top:6px; font-size:.72rem; color:var(--ink-faint); }
+  .prestasi-cap .who b{ color:var(--indigo); font-weight:700; }
+  @media (max-width:900px){ .prestasi-grid{ grid-template-columns:repeat(2,1fr); } }
+
+  /* ---------- KEPENGURUSAN ---------- */
+  .org-row{ margin-bottom:clamp(30px,4vw,42px); }
+  .org-row:last-child{ margin-bottom:0; }
+  .org-row-label{ display:flex; align-items:baseline; gap:16px; margin-bottom:18px; }
+  .org-row-label .badge{
+    font-size:.66rem; letter-spacing:.14em; text-transform:uppercase; font-weight:800;
+    color:#fff; white-space:nowrap;
+    padding:6px 14px; border-radius:100px; background:var(--indigo);
+  }
+  .org-row-label.c-terracotta .badge{ background:var(--terracotta); }
+  .org-row-label.c-hijau .badge{ background:var(--hijau); }
+  .org-row-label.c-gold .badge{ background:var(--gold); }
+  .org-row-label.c-indigo2 .badge{ background:var(--indigo-soft); }
+  .org-row-label .line{ height:1px; flex:1; background:var(--line); }
+
+  .person-card{
+    width:clamp(120px,16vw,180px); flex:none;
+    background:var(--paper); border:1px solid var(--line); border-radius:10px; overflow:hidden;
+    transition:border-color .35s var(--ease), transform .35s var(--ease);
+  }
+  .person-card:hover{ border-color:var(--indigo); transform:translateY(-4px); }
+  .person-card.pimpinan{ border-color:var(--line-strong); }
+  .person-card .thumb{ position:relative; aspect-ratio:1/1; overflow:hidden; background:linear-gradient(155deg, var(--indigo-pale), var(--gold)); }
+  .person-card:nth-child(3n+2) .thumb{ background:linear-gradient(155deg, var(--terracotta), var(--gold-pale)); }
+  .person-card:nth-child(3n+3) .thumb{ background:linear-gradient(155deg, var(--hijau), var(--indigo-pale)); }
+  .person-card .thumb img{ width:100%; height:100%; object-fit:cover; transition:transform .6s var(--ease); }
+  .person-card:hover .thumb img{ transform:scale(1.06); }
+  .person-card .thumb .fallback{
+    position:absolute; inset:0; display:flex; align-items:center; justify-content:center;
+    font-family:'Fraunces',serif; font-weight:500; font-size:1.3rem; color:#fff;
+  }
+  .person-card .cap{ padding:10px 12px 13px; }
+  .person-card .cap .tag{ font-size:.58rem; letter-spacing:.12em; text-transform:uppercase; color:var(--indigo); font-weight:700; }
+  .person-card .cap .ttl{ margin-top:4px; font-family:'Fraunces',serif; font-weight:500; font-size:.8rem; color:var(--ink); line-height:1.28; }
+
+  /* ---------- KISAH INSPIRATIF ---------- */
+  .story-wrap{ display:grid; grid-template-columns:0.85fr 1.15fr; gap:clamp(36px,5vw,64px); align-items:start; }
+  .story-visual{
+    position:relative; border:1px solid var(--line); border-radius:16px; overflow:hidden;
+    background:linear-gradient(160deg, var(--indigo-soft), var(--terracotta) 55%, var(--gold));
+    aspect-ratio:1/1; display:flex; align-items:center; justify-content:center; padding:clamp(28px,4vw,44px);
+  }
+  .story-visual blockquote{
+    font-family:'Fraunces',serif; font-style:italic; font-weight:400; color:#fff;
+    font-size:clamp(1.15rem,2.4vw,1.4rem); line-height:1.55; text-align:center;
+  }
+  .story-text p{ font-size:clamp(.94rem,1.6vw,1.02rem); line-height:1.85; color:var(--ink-soft); margin-bottom:20px; }
+  .story-text p:first-child::first-letter{
+    font-family:'Fraunces',serif; font-size:3rem; font-weight:500; float:left;
+    line-height:.85; padding:5px 10px 0 0; color:var(--indigo);
+  }
+  @media (max-width:880px){ .story-wrap{ grid-template-columns:1fr; } .story-visual{ aspect-ratio:16/9; } }
+
+  /* ---------- KARYA ---------- */
+  .tabs{ display:flex; gap:0; justify-content:center; margin-bottom:44px; border-bottom:1px solid var(--line); }
+  .tab-btn{
+    padding:12px 24px; font-weight:600; font-size:.8rem; letter-spacing:.02em;
+    border:none; background:transparent; color:var(--ink-faint); cursor:pointer;
+    position:relative; transition:color .3s;
+  }
+  .tab-btn::after{ content:""; position:absolute; left:0; right:0; bottom:-1px; height:2px; background:var(--indigo); transform:scaleX(0); transition:transform .3s var(--ease); }
+  .tab-btn.active{ color:var(--indigo); }
+  .tab-btn.active::after{ transform:scaleX(1); }
+  .tab-btn:hover{ color:var(--indigo); }
+
+  .karya-grid{ display:none; grid-template-columns:repeat(3,1fr); gap:12px; }
+  .karya-grid.active{ display:grid; }
+  @media (max-width:880px){ .karya-grid{ grid-template-columns:repeat(2,1fr); } }
+
+  .karya-card{
+    background:var(--paper); padding:26px 22px; border:1px solid var(--line); border-radius:10px;
+    display:flex; flex-direction:column; gap:14px; min-height:170px;
+  }
+  .karya-card .num{ font-family:'Fraunces',serif; font-weight:500; color:var(--indigo); font-size:.78rem; letter-spacing:.05em; }
+  .karya-card h3{ font-size:clamp(1rem,2vw,1.2rem); font-weight:500; line-height:1.32; color:var(--ink); }
+  .karya-card .pencipta{ margin-top:auto; font-size:.74rem; color:var(--ink-faint); border-top:1px solid var(--line); padding-top:12px; }
+  .karya-card .pencipta b{ color:var(--indigo); font-weight:700; }
+
+  /* ---------- KONTAK ---------- */
+  .contact-section{ text-align:center; }
+  .contact-section h2{ font-size:clamp(1.6rem,3.4vw,2.4rem); font-weight:500; color:var(--ink); }
+  .contact-section p{ margin-top:14px; color:var(--ink-soft); max-width:480px; margin-left:auto; margin-right:auto; font-size:clamp(.9rem,1.6vw,1rem); }
+  .contact-row{ margin-top:36px; display:flex; gap:16px; justify-content:center; flex-wrap:wrap; }
+  .contact-card{
+    display:flex; align-items:center; gap:14px;
+    padding:16px 26px; min-width:230px; max-width:100%;
+    background:var(--paper); border:1px solid var(--line); border-radius:12px;
+    text-align:left;
+    transition:border-color .35s var(--ease), transform .35s var(--ease);
+  }
+  .contact-card:hover{ border-color:var(--indigo); transform:translateY(-3px); }
+  .contact-card .ic{
+    width:38px; height:38px; flex:none; border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    background:linear-gradient(135deg, var(--terracotta), var(--indigo)); color:#fff; font-size:1rem;
+  }
+  .contact-card:nth-child(2) .ic{ background:linear-gradient(135deg, var(--hijau), var(--gold)); }
+  .contact-card .lbl{ font-size:.64rem; text-transform:uppercase; letter-spacing:.14em; color:var(--ink-faint); }
+  .contact-card .val{ font-weight:600; font-size:.9rem; margin-top:2px; color:var(--ink); word-break:break-word; }
+
+  footer{
+    color:var(--ink-faint); text-align:center;
+    padding:28px 20px; font-size:.74rem; letter-spacing:.02em;
+    border-top:1px solid var(--line);
+  }
+</style>
+</head>
+<body>
+
+<div id="cantingTip" aria-hidden="true"></div>
+
+<!-- =====================================================================
+  PANDUAN MENGGANTI FOTO & LOGO (baca ini dulu sebelum publish)
+  1. Buat folder bernama "foto" di tempat file index.html ini disimpan.
+  2. Simpan setiap foto dengan NAMA FILE PERSIS seperti pada atribut src=""
+     di kode di bawah, contoh: foto/aprian-isna-fitradayunan.jpg
+  3. Untuk logo Kabupaten Jombang, simpan file logo resmi sebagai
+     foto/logo-jombang.png (format persegi, PNG transparan lebih bagus).
+  4. Foto otomatis tampil PERSEGI (1:1) berkat object-fit: cover.
+  5. Selama foto/logo belum ada, tampilan tetap rapi tanpa area kosong aneh.
+===================================================================== -->
+
+<header>
+  <div class="nav">
+    <div class="brand">
+      <img class="logo-jombang" src="foto/logo-jombang.png" alt="Logo Jombang" onerror="this.classList.add('hidden');">
+      <div class="brand-text">
+        <span class="b1">Putera Puteri Batik</span>
+        <span class="b2">Jombang 2026</span>
+      </div>
+    </div>
+    <nav class="links" id="navLinks">
+      <a href="#beranda">Beranda</a>
+      <a href="#dokumentasi">Dokumentasi</a>
+      <a href="#kepengurusan">Kepengurusan</a>
+      <a href="#kisah">Kisah</a>
+      <a href="#karya">Karya</a>
+      <a href="#kontak">Kontak</a>
+    </nav>
+    <button class="hamburger" id="hamburgerBtn" aria-label="Buka menu" aria-expanded="false"><span></span></button>
+  </div>
+</header>
+
+<section class="hero" id="beranda">
+  <!-- bunga batik dekoratif tipis, tidak mengganggu -->
+  <div class="flower-deco" style="top:8%; left:4%; width:70px; height:70px;" aria-hidden="true">
+    <svg viewBox="0 0 70 70"><g fill="none" stroke="var(--indigo-pale)" stroke-width="1.4"><ellipse cx="35" cy="20" rx="7" ry="16"/><ellipse cx="35" cy="20" rx="7" ry="16" transform="rotate(60 35 35)"/><ellipse cx="35" cy="20" rx="7" ry="16" transform="rotate(120 35 35)"/><ellipse cx="35" cy="20" rx="7" ry="16" transform="rotate(180 35 35)"/><ellipse cx="35" cy="20" rx="7" ry="16" transform="rotate(240 35 35)"/><ellipse cx="35" cy="20" rx="7" ry="16" transform="rotate(300 35 35)"/></g><circle cx="35" cy="35" r="4" fill="var(--gold-pale)"/></svg>
+  </div>
+  <div class="flower-deco" style="bottom:10%; right:5%; width:56px; height:56px;" aria-hidden="true">
+    <svg viewBox="0 0 70 70"><g fill="none" stroke="var(--terracotta-pale)" stroke-width="1.4"><ellipse cx="35" cy="20" rx="7" ry="16"/><ellipse cx="35" cy="20" rx="7" ry="16" transform="rotate(72 35 35)"/><ellipse cx="35" cy="20" rx="7" ry="16" transform="rotate(144 35 35)"/><ellipse cx="35" cy="20" rx="7" ry="16" transform="rotate(216 35 35)"/><ellipse cx="35" cy="20" rx="7" ry="16" transform="rotate(288 35 35)"/></g><circle cx="35" cy="35" r="4" fill="var(--indigo-pale)"/></svg>
+  </div>
+  <div class="wrap">
+    <div class="hero-mark" aria-hidden="true">
+      <svg viewBox="0 0 60 60">
+        <circle cx="30" cy="30" r="28" fill="none" stroke="var(--line-strong)" stroke-width="1"/>
+        <path class="thread-draw" d="M14 34 C 20 20, 40 20, 46 34 C 40 28, 20 28, 14 34 Z M30 20 L30 40" />
+      </svg>
+    </div>
+    <p class="eyebrow">Paguyuban Resmi &middot; Kabupaten Jombang</p>
+    <h1>Jejak Inspiratif<em>Perjalanan Putera Puteri Batik Jombang 2026</em></h1>
+    <p class="lead">Kisah nyata generasi muda Jombang yang berani melangkah, jatuh cinta pada batik, dan tumbuh menjadi teladan bagi sesama &mdash; dari peserta seleksi, hingga menjadi keluarga besar yang menginspirasi anak muda lain untuk bangga akan budayanya sendiri.</p>
+    <div class="cta-row">
+      <a href="#kepengurusan" class="btn btn-primary">Lihat Kepengurusan</a>
+      <a href="#kontak" class="btn btn-ghost">Hubungi Kami</a>
+    </div>
+
+    <div class="stat-strip">
+      <div class="stat-box"><div class="num" data-count="29">0</div><div class="lbl">Pengurus Inti</div></div>
+      <div class="stat-box"><div class="num" data-count="5">0</div><div class="lbl">Bidang Kerja</div></div>
+      <div class="stat-box"><div class="num" data-count="1">0</div><div class="lbl">Keluarga Besar</div></div>
+    </div>
+  </div>
+</section>
+
+<div class="batik-ribbon" aria-hidden="true"></div>
+
+<section class="doc-section" id="dokumentasi">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="eyebrow">Jejak Bersama</p>
+      <h2>Dokumentasi Perjalanan Kita</h2>
+      <p>Dari hari pertama seleksi hingga menjadi bagian dari keluarga besar &mdash; setiap momen adalah cerita yang layak dikenang.</p>
+    </div>
+  </div>
+  <div class="marquee-outer">
+    <div class="marquee-track">
+      <div class="clean-card"><div class="thumb"><img src="foto/dokumentasi-tes-bakat.jpg" alt="Tes Bakat" onerror="this.style.display='none'; this.parentElement.querySelector('.fallback').style.display='flex';"><div class="fallback" style="display:none;">📷</div></div><div class="cap"><div class="tag">Seleksi</div><div class="ttl">Tes Bakat</div></div></div>
+      <div class="clean-card"><div class="thumb"><img src="foto/dokumentasi-latihan-grand-final.jpg" alt="Latihan Grand Final" onerror="this.style.display='none'; this.parentElement.querySelector('.fallback').style.display='flex';"><div class="fallback" style="display:none;">📷</div></div><div class="cap"><div class="tag">Persiapan</div><div class="ttl">Latihan Grand Final</div></div></div>
+      <div class="clean-card"><div class="thumb"><img src="foto/dokumentasi-grand-final.jpg" alt="Grand Final" onerror="this.style.display='none'; this.parentElement.querySelector('.fallback').style.display='flex';"><div class="fallback" style="display:none;">📷</div></div><div class="cap"><div class="tag">Puncak Acara</div><div class="ttl">Grand Final</div></div></div>
+      <div class="clean-card"><div class="thumb"><img src="foto/dokumentasi-rapat-besar.jpg" alt="Rapat Besar" onerror="this.style.display='none'; this.parentElement.querySelector('.fallback').style.display='flex';"><div class="fallback" style="display:none;">📷</div></div><div class="cap"><div class="tag">Kebersamaan</div><div class="ttl">Rapat Besar</div></div></div>
+      <div class="clean-card"><div class="thumb"><img src="foto/dokumentasi-tes-bakat.jpg" alt="Tes Bakat" onerror="this.style.display='none'; this.parentElement.querySelector('.fallback').style.display='flex';"><div class="fallback" style="display:none;">📷</div></div><div class="cap"><div class="tag">Seleksi</div><div class="ttl">Tes Bakat</div></div></div>
+      <div class="clean-card"><div class="thumb"><img src="foto/dokumentasi-latihan-grand-final.jpg" alt="Latihan Grand Final" onerror="this.style.display='none'; this.parentElement.querySelector('.fallback').style.display='flex';"><div class="fallback" style="display:none;">📷</div></div><div class="cap"><div class="tag">Persiapan</div><div class="ttl">Latihan Grand Final</div></div></div>
+      <div class="clean-card"><div class="thumb"><img src="foto/dokumentasi-grand-final.jpg" alt="Grand Final" onerror="this.style.display='none'; this.parentElement.querySelector('.fallback').style.display='flex';"><div class="fallback" style="display:none;">📷</div></div><div class="cap"><div class="tag">Puncak Acara</div><div class="ttl">Grand Final</div></div></div>
+      <div class="clean-card"><div class="thumb"><img src="foto/dokumentasi-rapat-besar.jpg" alt="Rapat Besar" onerror="this.style.display='none'; this.parentElement.querySelector('.fallback').style.display='flex';"><div class="fallback" style="display:none;">📷</div></div><div class="cap"><div class="tag">Kebersamaan</div><div class="ttl">Rapat Besar</div></div></div>
+    </div>
+  </div>
+
+  <div class="marquee-outer" style="margin-top:26px;">
+    <div class="testi-track marquee-track reverse">
+      <div class="testi-chip"><span class="dot"></span>&ldquo;Di sini aku belajar bahwa batik bukan cuma kain, tapi cerita.&rdquo; &mdash; Anggota Angkatan 2026</div>
+      <div class="testi-chip"><span class="dot"></span>&ldquo;Paguyuban ini rumah kedua kami.&rdquo; &mdash; Anggota Angkatan 2026</div>
+      <div class="testi-chip"><span class="dot"></span>&ldquo;Dari asing jadi keluarga, secepat itu.&rdquo; &mdash; Anggota Angkatan 2026</div>
+      <div class="testi-chip"><span class="dot"></span>&ldquo;Setiap motif punya makna, setiap anggota punya peran.&rdquo; &mdash; Anggota Angkatan 2026</div>
+      <div class="testi-chip"><span class="dot"></span>&ldquo;Di sini aku belajar bahwa batik bukan cuma kain, tapi cerita.&rdquo; &mdash; Anggota Angkatan 2026</div>
+      <div class="testi-chip"><span class="dot"></span>&ldquo;Paguyuban ini rumah kedua kami.&rdquo; &mdash; Anggota Angkatan 2026</div>
+      <div class="testi-chip"><span class="dot"></span>&ldquo;Dari asing jadi keluarga, secepat itu.&rdquo; &mdash; Anggota Angkatan 2026</div>
+      <div class="testi-chip"><span class="dot"></span>&ldquo;Setiap motif punya makna, setiap anggota punya peran.&rdquo; &mdash; Anggota Angkatan 2026</div>
+    </div>
+  </div>
+</section>
+
+<section class="prestasi-section bg-alt section-divider" id="prestasi">
+  <div class="wrap">
+    <div class="sec-head center reveal">
+      <p class="eyebrow">Kebanggaan Bersama</p>
+      <h2>Jejak Prestasi Anggota PPBJ</h2>
+      <p>Pencapaian yang lahir dari semangat belajar, latihan, dan kerja keras anggota Paguyuban.</p>
+    </div>
+    <div class="prestasi-grid reveal-stagger">
+      <div class="prestasi-card reveal" style="--i:0">
+        <div class="thumb"><img src="prestasi1.jpeg" alt="Prestasi 1" onerror="this.remove();"></div>
+        <div class="prestasi-cap"><div class="ttl">Aprian Isna Fitradayunan</div><div class="who"><b>&mdash;</b></div></div>
+      </div>
+      <div class="prestasi-card reveal" style="--i:1">
+        <div class="thumb"><img src="foto/prestasi-2.jpg" alt="Prestasi 2" onerror="this.remove();"></div>
+        <div class="prestasi-cap"><div class="ttl">Nama Prestasi</div><div class="who">Peraih: <b>&mdash;</b></div></div>
+      </div>
+      <div class="prestasi-card reveal" style="--i:2">
+        <div class="thumb"><img src="foto/prestasi-3.jpg" alt="Prestasi 3" onerror="this.remove();"></div>
+        <div class="prestasi-cap"><div class="ttl">Nama Prestasi</div><div class="who">Peraih: <b>&mdash;</b></div></div>
+      </div>
+      <div class="prestasi-card reveal" style="--i:3">
+        <div class="thumb"><img src="foto/prestasi-4.jpg" alt="Prestasi 4" onerror="this.remove();"></div>
+        <div class="prestasi-cap"><div class="ttl">Nama Prestasi</div><div class="who">Peraih: <b>&mdash;</b></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="org-section section-divider" id="kepengurusan">
+  <div class="wrap">
+    <div class="sec-head center reveal">
+      <p class="eyebrow">Wajah &amp; Peran di Baliknya</p>
+      <h2>Susunan Kepengurusan</h2>
+      <p>Setiap wajah berikut adalah bagian dari perjalanan Putera Puteri Batik Jombang periode 2026.</p>
+    </div>
+  </div>
+
+  <div class="org-row">
+    <div class="wrap"><div class="org-row-label reveal"><span class="badge">Pimpinan</span><span class="line"></span></div></div>
+    <div class="marquee-outer">
+      <div class="marquee-track" style="animation-duration:32s;">
+        <div class="person-card pimpinan"><div class="thumb"><img src="foto/aprian-isna-fitradayunan.jpg" alt="Aprian Isna Fitradayunan" onerror="this.remove();"></div><div class="cap"><div class="tag">Ketua</div><div class="ttl">Aprian Isna Fitradayunan</div></div></div>
+        <div class="person-card pimpinan"><div class="thumb"><img src="foto/reno-hermawan.jpg" alt="Reno Hermawan" onerror="this.remove();"></div><div class="cap"><div class="tag">Wakil Ketua</div><div class="ttl">Reno Hermawan</div></div></div>
+        <div class="person-card"><div class="thumb"><img src="foto/estiana-kamila-anwar.jpg" alt="Estiana Kamila Anwar" onerror="this.remove();"></div><div class="cap"><div class="tag">Sekretaris</div><div class="ttl">Estiana Kamila Anwar</div></div></div>
+        <div class="person-card"><div class="thumb"><img src="foto/aulia-nurazizah.jpg" alt="Aulia Nurazizah" onerror="this.remove();"></div><div class="cap"><div class="tag">Sekretaris</div><div class="ttl">Aulia Nurazizah</div></div></div>
+        <div class="person-card pimpinan"><div class="thumb"><img src="foto/aprian-isna-fitradayunan.jpg" alt="Aprian Isna Fitradayunan" onerror="this.remove();"></div><div class="cap"><div class="tag">Ketua</div><div class="ttl">Aprian Isna Fitradayunan</div></div></div>
+        <div class="person-card pimpinan"><div class="thumb"><img src="foto/reno-hermawan.jpg" alt="Reno Hermawan" onerror="this.remove();"></div><div class="cap"><div class="tag">Wakil Ketua</div><div class="ttl">Reno Hermawan</div></div></div>
+        <div class="person-card"><div class="thumb"><img src="foto/estiana-kamila-anwar.jpg" alt="Estiana Kamila Anwar" onerror="this.remove();"></div><div class="cap"><div class="tag">Sekretaris</div><div class="ttl">Estiana Kamila Anwar</div></div></div>
+        <div class="person-card"><div class="thumb"><img src="foto/aulia-nurazizah.jpg" alt="Aulia Nurazizah" onerror="this.remove();"></div><div class="cap"><div class="tag">Sekretaris</div><div class="ttl">Aulia Nurazizah</div></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="org-row">
+    <div class="wrap"><div class="org-row-label c-terracotta reveal"><span class="badge">Bidang Event &amp; Program</span><span class="line"></span></div></div>
+    <div class="marquee-outer">
+      <div class="marquee-track" style="animation-duration:36s;">
+        <div class="person-card pimpinan"><div class="thumb"><img src="foto/nadia-maulina-putri-madina.jpg" alt="Nadia Maulina Putri Madina" onerror="this.remove();"></div><div class="cap"><div class="tag">Koordinator</div><div class="ttl">Nadia Maulina Putri Madina</div></div></div>
+        <div class="person-card"><div class="thumb"><img src="foto/afira-meycha-putri.jpg" alt="Afira Meycha Putri" onerror="this.remove();"></div><div class="cap"><div class="tag">Anggota</div><div class="ttl">Afira Meycha Putri</div></div></div>
+        <div class="person-card"><div class="thumb"><img src="foto/ahmad-prasetyo-fitriyanto.jpg" alt="Ahmad Prasetyo Fitriyanto" onerror="this.remove();"></div><div class="cap"><div class="tag">Anggota</div><div class="ttl">Ahmad Prasetyo Fitriyanto</div></div></div>
+        <div class="person-card"><div class="thumb"><img src="foto/yuga-dwi-saputra.jpg" alt="Yuga Dwi Saputra" onerror="this.remove();"></div><div class="cap"><div class="tag">Anggota</div><div class="ttl">Yuga Dwi Saputra</div></div></div>
+        <div class="person-card"><div class="thumb"><img src="foto/faizun-nisa.jpg" alt="Faizun Nisa'" onerror="this.remove();"></div><div class="cap"><div class="tag">Anggota</div><div class="ttl">Faizun Nisa'</div></div></div>
+        <div class="person-card"><div class="thumb"><img src="foto/aldi-ferdinal-triandi-putra.jpg" alt="Aldi Ferdinal Triandi Putra" onerror="this.remove();"></div><div class="cap"><div class="tag">Anggota</div><div class="ttl">Aldi Ferdinal Triandi Putra</div></div></div>
+        <div class="person-card pimpinan"><div class="thumb"><img src="foto/nadia-maulina-putri-madina.jpg" alt="Nadia Maulina Putri Madina" onerror="this.remove();"></div><div class="cap"><div class="tag">Koordinator</div><div class="ttl">Nadia Maulina Putri Madina</div></div></div>
+        <div class="person-card"><div class="thumb"><img src="foto/afira-meycha-putri.jpg" alt="Afira Meycha Putri" onerror="this.remove();"></div><div class="cap"><div class="tag">Anggota</div><div class="ttl">Afira Meycha Putri</div></div></div>
+        <div class="person-card"><div class="thumb"><img src="foto/ahmad-prasetyo-fitriyanto.jpg" alt="Ahmad Prasetyo Fitriyanto" onerror="this.remove();"></div><div class="cap"><div class="tag">Anggota</div><div class="ttl">Ahmad Prasetyo Fitriyanto</div></div></div>
+        <div class="person-card"><div class="thumb"><img src="foto/yuga-dwi-saputra.jpg" alt="Yuga Dwi Saputra" onerror="this.remove();"></div><div class="cap"><div class="tag">Anggota</div><div class="ttl">Yuga Dwi Saputra</div></div></div>
+        <div class="person-card"><div class="thumb"><img src="foto/faizun-nisa.jpg" alt="Faizun Nisa'" onerror="this.remove();"></div><div class="cap"><div class="tag">Anggota</div><div class="ttl">Faizun Nisa'</div></div></div>
+        <div class="person-card"><div class="thumb"><img src="foto/aldi-ferdinal-triandi-putra.jpg" alt="Aldi Ferdinal Triandi Putra" onerror="this.remove();"></div><div class="cap"><div class="tag">Anggota</div><div class="ttl">Aldi Ferdinal Triandi Putra</div></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="org-row">
+    <div class="wrap"><div class="org-row-label c-hijau reveal"><span class="badge">Bidang Pendidikan</span><span class="line"></span></div></div>
+    <div class="marquee-outer">
+      <div class="marquee-track" style="animation-duration:32s;">
+        <div class="person-card pimpinan"><div class="thumb"><img src="foto/renata-ika-via-valentina.jpg" alt="Renata Ika Via Valentina" onerror="this.remove();"></div><div class="cap"><div class="tag">Koordinator</div><div class="ttl">Renata Ika Via Valentina</div></div></div>
+        <div class="person-card"><div class="thumb"><img src="foto/desy-idzah-ayu-silviana.jpg" alt="Desy Idzah Ayu Silviana" onerror="this.remove();"></div><div class="cap"><div class="tag">Anggota</div><div class="ttl">Desy Idzah Ayu Silviana</div></div></div>
+        <div class="person-card"><div class="thumb"><img src="foto/ringga-budi-utama.jpg" alt="Ringga Budi Utama" onerror="this.remove();"></div><div class="cap"><div class="tag">Anggota</div><div class="ttl">Ringga Budi Utama</div></div></div>
+        <div class="person-card"><div class="thumb"><img src="foto/weni-nur-islamiyah.jpg" alt="Weni Nur Islamiyah" onerror="this.remove();"></div><div class="cap"><div class="tag">Anggota</div><div class="ttl">Weni Nur Islamiyah</div></div></div>
+        <div class="person-card"><div class="thumb"><img src="foto/achmad-alvino-dinova.jpg" alt="Achmad Alvino Dinova" onerror="this.remove();"></div><div class="cap"><div class="tag">Anggota</div><div class="ttl">Achmad Alvino Dinova</div></div></div>
+        <div class="person-card pimpinan"><div class="thumb"><img src="foto/renata-ika-via-valentina.jpg" alt="Renata Ika Via Valentina" onerror="this.remove();"></div><div class="cap"><div class="tag">Koordinator</div><div class="ttl">Renata Ika Via Valentina</div></div></div>
+        <div class="person-card"><div class="thumb"><img src="foto/desy-idzah-ayu-silviana.jpg" alt="Desy Idzah Ayu Silviana" onerror="this.remove();"></div><div class="cap"><div class="tag">Anggota</div><div class="ttl">Desy Idzah Ayu Silviana</div></div></div>
+        <div class="person-card"><div class="thumb"><img src="foto/ringga-budi-utama.jpg" alt="Ringga Budi Utama" onerror="this.remove();"></div><div class="cap"><div class="tag">Anggota</div><div class="ttl">Ringga Budi Utama</div></div></div>
+        <div class="person-card"><div class="thumb"><img src="foto/weni-nur-islamiyah.jpg" alt="Weni Nur Islamiyah" onerror="this.remove();"></div><div class="cap"><div class="tag">Anggota</div><div class="ttl">Weni Nur Islamiyah</div></div></div>
+        <div class="person-card"><div class="thumb"><img src="foto/achmad-alvino-dinova.jpg" alt="Achmad Alvino Dinova" onerror="this.remove();"></div><div class="cap"><div class="tag">Anggota</div><div class="ttl">Achmad Alvino Dinova</div></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="org-row">
+    <div class="wrap"><div class="org-row-label c-gold reveal"><span class="badge">Bidang Humas</span><span class="line"></span></div></div>
+    <div class="marquee-outer">
+      <div class="marquee-track" style="animation-duration:32s;">
+        <div class="person-card pimpinan"><div class="thumb"><img src="foto/muhammad-reviandi-zulqifli.jpg" alt="Muhammad Reviandi Zulqifli" onerror="this.remove();"></div><div class="cap"><div class="tag">Koordinator</div><div class="ttl">Muhammad Reviandi Zulqifli</div></div></div>
+        <div class="person-card"><div class="thumb"><img src="foto/bhakti-dynasti-satria.jpg" alt="Bhakti Dynasti Satria" onerror="this.remove();"></div><div class="cap"><div class="tag">Anggota</div><div class="ttl">Bhakti Dynasti Satria</div></div></div>
+        <div class="person-card"><div class="thumb"><img src="foto/novella-shinta-dewi.jpg" alt="Novella Shinta Dewi" onerror="this.remove();"></div><div class="cap"><div class="tag">Anggota</div><div class="ttl">Novella Shinta Dewi</div></div></div>
+        <div class="person-card"><div class="thumb"><img src="foto/maefa-rara-alif-dania.jpg" alt="Maefa Rara Alif Dania" onerror="this.remove();"></div><div class="cap"><div class="tag">Anggota</div><div class="ttl">Maefa Rara Alif Dania</div></div></div>
+        <div class="person-card"><div class="thumb"><img src="foto/destianti-armelia.jpg" alt="Destianti Armelia" onerror="this.remove();"></div><div class="cap"><div class="tag">Anggota</div><div class="ttl">Destianti Armelia</div></div></div>
+        <div class="person-card pimpinan"><div class="thumb"><img src="foto/muhammad-reviandi-zulqifli.jpg" alt="Muhammad Reviandi Zulqifli" onerror="this.remove();"></div><div class="cap"><div class="tag">Koordinator</div><div class="ttl">Muhammad Reviandi Zulqifli</div></div></div>
+        <div class="person-card"><div class="thumb"><img src="foto/bhakti-dynasti-satria.jpg" alt="Bhakti Dynasti Satria" onerror="this.remove();"></div><div class="cap"><div class="tag">Anggota</div><div class="ttl">Bhakti Dynasti Satria</div></div></div>
+        <div class="person-card"><div class="thumb"><img src="foto/novella-shinta-dewi.jpg" alt="Novella Shinta Dewi" onerror="this.remove();"></div><div class="cap"><div class="tag">Anggota</div><div class="ttl">Novella Shinta Dewi</div></div></div>
+        <div class="person-card"><div class="thumb"><img src="foto/maefa-rara-alif-dania.jpg" alt="Maefa Rara Alif Dania" onerror="this.remove();"></div><div class="cap"><div class="tag">Anggota</div><div class="ttl">Maefa Rara Alif Dania</div></div></div>
+        <div class="person-card"><div class="thumb"><img src="foto/destianti-armelia.jpg" alt="Destianti Armelia" onerror="this.remove();"></div><div class="cap"><div class="tag">Anggota</div><div class="ttl">Destianti Armelia</div></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="org-row">
+    <div class="wrap"><div class="org-row-label c-indigo2 reveal"><span class="badge">Bidang Creative</span><span class="line"></span></div></div>
+    <div class="marquee-outer">
+      <div class="marquee-track" style="animation-duration:28s;">
+        <div class="person-card pimpinan"><div class="thumb"><img src="foto/nabila-ayu-fitrianti.jpg" alt="Nabila Ayu Fitrianti" onerror="this.remove();"></div><div class="cap"><div class="tag">Koordinator</div><div class="ttl">Nabila Ayu Fitrianti</div></div></div>
+        <div class="person-card"><div class="thumb"><img src="foto/achmad-safiudin.jpg" alt="Achmad Safi'udin" onerror="this.remove();"></div><div class="cap"><div class="tag">Anggota</div><div class="ttl">Achmad Safi'udin</div></div></div>
+        <div class="person-card"><div class="thumb"><img src="foto/deta-karina-anggraini.jpg" alt="Deta Karina Anggraini" onerror="this.remove();"></div><div class="cap"><div class="tag">Anggota</div><div class="ttl">Deta Karina Anggraini</div></div></div>
+        <div class="person-card"><div class="thumb"><img src="foto/gian-neva-candra-wenata.jpg" alt="Gian Neva Candra Wenata" onerror="this.remove();"></div><div class="cap"><div class="tag">Anggota</div><div class="ttl">Gian Neva Candra Wenata</div></div></div>
+        <div class="person-card pimpinan"><div class="thumb"><img src="foto/nabila-ayu-fitrianti.jpg" alt="Nabila Ayu Fitrianti" onerror="this.remove();"></div><div class="cap"><div class="tag">Koordinator</div><div class="ttl">Nabila Ayu Fitrianti</div></div></div>
+        <div class="person-card"><div class="thumb"><img src="foto/achmad-safiudin.jpg" alt="Achmad Safi'udin" onerror="this.remove();"></div><div class="cap"><div class="tag">Anggota</div><div class="ttl">Achmad Safi'udin</div></div></div>
+        <div class="person-card"><div class="thumb"><img src="foto/deta-karina-anggraini.jpg" alt="Deta Karina Anggraini" onerror="this.remove();"></div><div class="cap"><div class="tag">Anggota</div><div class="ttl">Deta Karina Anggraini</div></div></div>
+        <div class="person-card"><div class="thumb"><img src="foto/gian-neva-candra-wenata.jpg" alt="Gian Neva Candra Wenata" onerror="this.remove();"></div><div class="cap"><div class="tag">Anggota</div><div class="ttl">Gian Neva Candra Wenata</div></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="org-row">
+    <div class="wrap"><div class="org-row-label reveal"><span class="badge">Bidang PSDM</span><span class="line"></span></div></div>
+    <div class="marquee-outer">
+      <div class="marquee-track" style="animation-duration:32s;">
+        <div class="person-card pimpinan"><div class="thumb"><img src="foto/rizka-lisvia-erwanto.jpg" alt="Rizka Lisvia Erwanto" onerror="this.remove();"></div><div class="cap"><div class="tag">Koordinator</div><div class="ttl">Rizka Lisvia Erwanto</div></div></div>
+        <div class="person-card"><div class="thumb"><img src="foto/geta-purnama.jpg" alt="Geta Purnama" onerror="this.remove();"></div><div class="cap"><div class="tag">Anggota</div><div class="ttl">Geta Purnama</div></div></div>
+        <div class="person-card"><div class="thumb"><img src="foto/dyandra-putra-hutama.jpg" alt="Dyandra Putra Hutama" onerror="this.remove();"></div><div class="cap"><div class="tag">Anggota</div><div class="ttl">Dyandra Putra Hutama</div></div></div>
+        <div class="person-card"><div class="thumb"><img src="foto/naila-daiva-sasmita.jpg" alt="Naila Daiva Sasmita" onerror="this.remove();"></div><div class="cap"><div class="tag">Anggota</div><div class="ttl">Naila Daiva Sasmita</div></div></div>
+        <div class="person-card"><div class="thumb"><img src="foto/nila-auliana.jpg" alt="Nila Auliana" onerror="this.remove();"></div><div class="cap"><div class="tag">Anggota</div><div class="ttl">Nila Auliana</div></div></div>
+        <div class="person-card pimpinan"><div class="thumb"><img src="foto/rizka-lisvia-erwanto.jpg" alt="Rizka Lisvia Erwanto" onerror="this.remove();"></div><div class="cap"><div class="tag">Koordinator</div><div class="ttl">Rizka Lisvia Erwanto</div></div></div>
+        <div class="person-card"><div class="thumb"><img src="foto/geta-purnama.jpg" alt="Geta Purnama" onerror="this.remove();"></div><div class="cap"><div class="tag">Anggota</div><div class="ttl">Geta Purnama</div></div></div>
+        <div class="person-card"><div class="thumb"><img src="foto/dyandra-putra-hutama.jpg" alt="Dyandra Putra Hutama" onerror="this.remove();"></div><div class="cap"><div class="tag">Anggota</div><div class="ttl">Dyandra Putra Hutama</div></div></div>
+        <div class="person-card"><div class="thumb"><img src="foto/naila-daiva-sasmita.jpg" alt="Naila Daiva Sasmita" onerror="this.remove();"></div><div class="cap"><div class="tag">Anggota</div><div class="ttl">Naila Daiva Sasmita</div></div></div>
+        <div class="person-card"><div class="thumb"><img src="foto/nila-auliana.jpg" alt="Nila Auliana" onerror="this.remove();"></div><div class="cap"><div class="tag">Anggota</div><div class="ttl">Nila Auliana</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="story-section bg-alt section-divider" id="kisah">
+  <div class="wrap story-wrap">
+    <div class="story-visual reveal">
+      <blockquote>&ldquo;Kami tidak hanya belajar memakai batik, kami belajar mencintainya.&rdquo;</blockquote>
+    </div>
+    <div class="story-text reveal">
+      <p class="eyebrow" style="margin-bottom:14px;">Kisah Inspiratif</p>
+      <h2 style="font-size:clamp(1.5rem,3vw,2.1rem); font-weight:500; margin-bottom:18px; color:var(--ink);">Dari Peserta, Menjadi Teladan</h2>
+      <p>Setiap perjalanan selalu dimulai dari keberanian mengambil langkah pertama. Begitu pula kisah para Putera Puteri Batik Jombang &mdash; dimulai dari rasa penasaran, keinginan untuk mengenal lebih dalam warisan budaya daerah sendiri, hingga akhirnya memberanikan diri mendaftar sebagai peserta seleksi.</p>
+      <p>Proses seleksi bukan sekadar ajang kompetisi. Di sanalah para peserta belajar tentang filosofi motif, sejarah canting, hingga nilai kesabaran yang diajarkan lewat setiap goresan malam di atas kain. Banyak yang datang tanpa mengenal satu sama lain, namun pulang membawa ikatan persaudaraan yang tak terduga.</p>
+      <p>Ketika akhirnya dinyatakan menjadi bagian dari Paguyuban, perjalanan justru baru dimulai. Mereka tumbuh menjadi duta budaya yang aktif mengedukasi masyarakat, tampil di berbagai panggung, dan menjadi jembatan antara generasi muda dengan kekayaan batik Jombang &mdash; membuktikan bahwa mencintai budaya sendiri adalah bentuk keberanian yang paling indah, dan layak menjadi inspirasi bagi generasi muda lainnya.</p>
+    </div>
+  </div>
+</section>
+
+<section class="karya-section section-divider" id="karya">
+  <div class="wrap">
+    <div class="sec-head center reveal">
+      <p class="eyebrow">Ruang Ekspresi</p>
+      <h2>Karya Putera Puteri Batik</h2>
+      <p>Kumpulan karya puisi, cerpen, dan motif batik hasil kreativitas anggota Paguyuban.</p>
+    </div>
+
+    <div class="tabs reveal">
+      <button class="tab-btn active" data-tab="puisi">Puisi</button>
+      <button class="tab-btn" data-tab="cerpen">Cerpen</button>
+      <button class="tab-btn" data-tab="batik">Batik</button>
+    </div>
+
+    <div class="karya-grid active" id="puisi">
+      <div class="karya-card reveal"><div class="num">Puisi &mdash; 01</div><h3>Sehelai Kain, Sejuta Makna</h3><div class="pencipta">Pencipta: <b>&mdash;</b></div></div>
+      <div class="karya-card reveal"><div class="num">Puisi &mdash; 02</div><h3>Canting di Ujung Jari</h3><div class="pencipta">Pencipta: <b>&mdash;</b></div></div>
+      <div class="karya-card reveal"><div class="num">Puisi &mdash; 03</div><h3>Jombang dalam Motif</h3><div class="pencipta">Pencipta: <b>&mdash;</b></div></div>
+    </div>
+
+    <div class="karya-grid" id="cerpen">
+      <div class="karya-card"><div class="num">Cerpen &mdash; 01</div><h3>Jejak Malam di Bilik Canting</h3><div class="pencipta">Pencipta: <b>&mdash;</b></div></div>
+      <div class="karya-card"><div class="num">Cerpen &mdash; 02</div><h3>Warisan yang Tak Pernah Pudar</h3><div class="pencipta">Pencipta: <b>&mdash;</b></div></div>
+      <div class="karya-card"><div class="num">Cerpen &mdash; 03</div><h3>Surat untuk Ibu Pembatik</h3><div class="pencipta">Pencipta: <b>&mdash;</b></div></div>
+    </div>
+
+    <div class="karya-grid" id="batik">
+      <div class="karya-card"><div class="num">Motif &mdash; 01</div><h3>Ringin Contong</h3><div class="pencipta">Pencipta: <b>&mdash;</b></div></div>
+      <div class="karya-card"><div class="num">Motif &mdash; 02</div><h3>Parang Brantas</h3><div class="pencipta">Pencipta: <b>&mdash;</b></div></div>
+      <div class="karya-card"><div class="num">Motif &mdash; 03</div><h3>Ceplok Santri Jombang</h3><div class="pencipta">Pencipta: <b>&mdash;</b></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="contact-section bg-alt section-divider" id="kontak">
+  <div class="wrap reveal">
+    <p class="eyebrow">Terhubung Dengan Kami</p>
+    <h2>Mari Berkarya &amp; Berbudaya Bersama</h2>
+    <p>Ikuti kabar terbaru kegiatan kami atau hubungi langsung untuk informasi seputar Paguyuban Putera Puteri Batik Jombang.</p>
+    <div class="contact-row">
+      <div class="contact-card">
+        <div class="ic">📷</div>
+        <div><div class="lbl">Instagram</div><div class="val">@ppbatikjombang</div></div>
+      </div>
+      <div class="contact-card">
+        <div class="ic">💬</div>
+        <div><div class="lbl">WhatsApp</div><div class="val">+62 8xx-xxxx-xxxx</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  &copy; 2026 Paguyuban Putera Puteri Batik Jombang. Melestarikan Batik, Merajut Kebanggaan.
+</footer>
+
+<audio id="bgMusic" loop>
+    <source src="lagu1.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+  const music = document.getElementById("bgMusic");
+  document.addEventListener("click", function () {
+      music.play();
+  }, { once: true });
+
+  // ---- Hamburger menu (mobile) ----
+  const hamburgerBtn = document.getElementById('hamburgerBtn');
+  const navLinks = document.getElementById('navLinks');
+  if(hamburgerBtn && navLinks){
+    hamburgerBtn.addEventListener('click', ()=>{
+      const isOpen = navLinks.classList.toggle('open');
+      hamburgerBtn.classList.toggle('open', isOpen);
+      hamburgerBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+    });
+    navLinks.querySelectorAll('a').forEach(link=>{
+      link.addEventListener('click', ()=>{
+        navLinks.classList.remove('open');
+        hamburgerBtn.classList.remove('open');
+        hamburgerBtn.setAttribute('aria-expanded', 'false');
+      });
+    });
+  }
+
+  // ---- Tab karya ----
+  const tabButtons = document.querySelectorAll('.tab-btn');
+  const grids = document.querySelectorAll('.karya-grid');
+  tabButtons.forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      tabButtons.forEach(b=>b.classList.remove('active'));
+      grids.forEach(g=>g.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById(btn.dataset.tab).classList.add('active');
+    });
+  });
+
+  // ---- Fallback foto ----
+  document.querySelectorAll('.person-card img, .prestasi-card img').forEach(img=>{
+    img.addEventListener('error', ()=>{ img.style.display='none'; });
+  });
+
+  // ---- Scroll reveal ----
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){ e.target.classList.add('in-view'); io.unobserve(e.target); }
+    });
+  }, { threshold:0.15, rootMargin:'0px 0px -40px 0px' });
+  revealEls.forEach(el=>io.observe(el));
+
+  // ---- Counter angka kebersamaan ----
+  const counters = document.querySelectorAll('.num[data-count]');
+  const cio = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(!e.isIntersecting) return;
+      cio.unobserve(e.target);
+      const target = parseInt(e.target.dataset.count, 10);
+      const dur = 1200;
+      const start = performance.now();
+      function tick(now){
+        const p = Math.min(1,(now-start)/dur);
+        const eased = 1 - Math.pow(1-p, 3);
+        e.target.textContent = Math.round(eased * target);
+        if(p<1) requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+    });
+  }, { threshold:0.6 });
+  counters.forEach(c=>cio.observe(c));
+
+  // ---- Cursor signature ----
+  if(window.matchMedia('(pointer: fine)').matches && !window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+    const tip = document.getElementById('cantingTip');
+    document.body.classList.add('canting-active');
+    window.addEventListener('mousemove', (e)=>{
+      tip.style.left = e.clientX + 'px';
+      tip.style.top = e.clientY + 'px';
+    });
+    document.addEventListener('mouseleave', ()=>{ tip.style.opacity = '0'; });
+    document.addEventListener('mouseenter', ()=>{ tip.style.opacity = '.85'; });
+  }
+</script>
+
+</body>
+</html>
